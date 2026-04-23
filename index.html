@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gabay sa Pagkatuto - Filipino 5</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dturq': '#008B8B',       
+                        'dturq-dark': '#006B6B',  
+                        'dturq-light': '#E0F2F2', 
+                        'binder': '#2C3E50',
+                    },
+                    fontFamily: {
+                        'sans': ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f0f4f8;
+            background-image: radial-gradient(#008B8B 0.7px, transparent 0.7px), radial-gradient(#008B8B 0.7px, #f0f4f8 0.7px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+            background-attachment: fixed;
+        }
+
+        /* Bookshelf / Portfolio Card Style */
+        .module-folder {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #008B8B, #006B6B);
+            border-radius: 5px 15px 15px 5px;
+            box-shadow: -5px 10px 20px rgba(0,0,0,0.2), inset 5px 0 15px rgba(255,255,255,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            transform-style: preserve-3d;
+        }
+
+        /* Folder Tab */
+        .module-folder::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            width: 80px;
+            height: 20px;
+            background: #006B6B;
+            border-radius: 10px 10px 0 0;
+            z-index: -1;
+        }
+
+        /* Binder Spine */
+        .module-folder::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 25px;
+            height: 100%;
+            background: rgba(0,0,0,0.2);
+            border-radius: 5px 0 0 5px;
+            border-right: 2px dashed rgba(255,255,255,0.3);
+        }
+
+        .module-folder:hover {
+            transform: translateY(-15px) rotateY(-5deg) scale(1.03);
+            box-shadow: -15px 25px 30px rgba(0,139,139,0.4);
+        }
+
+        .module-folder:hover .folder-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        /* Modal / Reading Mode Animation */
+        .reading-modal {
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease-in-out;
+            backdrop-filter: blur(8px);
+        }
+        
+        .reading-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .reading-content {
+            transform: translateY(50px) scale(0.9);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .reading-modal.active .reading-content {
+            transform: translateY(0) scale(1);
+        }
+
+        /* Hide Scrollbar when modal is open */
+        body.modal-open {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased min-h-screen flex flex-col items-center py-10">
+
+    <div class="w-full max-w-7xl px-4">
+        
+        <!-- Header -->
+        <header class="text-center mb-12 bg-white p-8 rounded-3xl shadow-xl border-t-8 border-dturq relative overflow-hidden">
+            <div class="absolute top-0 right-0 -mt-8 -mr-8 w-32 h-32 bg-dturq rounded-full opacity-10"></div>
+            <div class="absolute bottom-0 left-0 -mb-8 -ml-8 w-40 h-40 bg-dturq-dark rounded-full opacity-10"></div>
+            
+            <div class="inline-block bg-dturq-light text-dturq p-5 rounded-2xl mb-4 shadow-sm transform -rotate-3">
+                <i class="fa-solid fa-book-open text-5xl"></i>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-gray-800 mb-2 tracking-tight">
+                Filipino 5
+            </h1>
+            <p class="text-xl text-dturq font-bold uppercase tracking-widest">Gabay sa Pagkatuto (Mga Modyul)</p>
+        </header>
+
+        <!-- Navigation: Terms -->
+        <nav class="flex flex-wrap justify-center gap-3 mb-12">
+            <button class="px-6 py-2 rounded-xl bg-white text-gray-400 font-semibold border-2 border-transparent transition-all opacity-60 cursor-not-allowed">
+                Termino 1
+            </button>
+            <button class="px-6 py-2 rounded-xl bg-dturq-light text-dturq font-bold border-2 border-dturq transition-all shadow-md">
+                Termino 2
+            </button>
+            <button class="px-6 py-2 rounded-xl bg-white text-gray-400 font-semibold border-2 border-transparent transition-all opacity-60 cursor-not-allowed">
+                Termino 3
+            </button>
+        </nav>
+
+        <!-- Bookshelf / Portfolio Grid -->
+        <main class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-12 pb-16 px-4">
+
+            <!-- Siklo 1 -->
+            <div class="module-folder flex flex-col items-center justify-center text-white" onclick="openModule('Siklo 1', 'https://drive.google.com/file/d/1QgQiHC0TFFkrmp86XMy4dffoKXp0todD/preview')">
+                <i class="fa-solid fa-file-contract text-6xl mb-4 folder-icon transition-transform duration-300 opacity-80"></i>
+                <h3 class="text-3xl font-extrabold tracking-widest uppercase text-white drop-shadow-md">Siklo 1</h3>
+                <div class="w-16 h-1 bg-white opacity-50 my-3"></div>
+                <p class="text-sm font-medium tracking-wide opacity-90">Filipino 5 • Termino 2</p>
+                
+                <span class="absolute bottom-4 right-4 bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full shadow">Buksan <i class="fa-solid fa-arrow-right ml-1"></i></span>
+            </div>
+
+            <!-- Siklo 2 -->
+            <div class="module-folder flex flex-col items-center justify-center text-white" onclick="openModule('Siklo 2', 'https://drive.google.com/file/d/1bv0sKpluvy4u7ZhocmvSmHu7ydajeYGX/preview')">
+                <i class="fa-solid fa-file-contract text-6xl mb-4 folder-icon transition-transform duration-300 opacity-80"></i>
+                <h3 class="text-3xl font-extrabold tracking-widest uppercase text-white drop-shadow-md">Siklo 2</h3>
+                <div class="w-16 h-1 bg-white opacity-50 my-3"></div>
+                <p class="text-sm font-medium tracking-wide opacity-90">Filipino 5 • Termino 2</p>
+                
+                <span class="absolute bottom-4 right-4 bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full shadow">Buksan <i class="fa-solid fa-arrow-right ml-1"></i></span>
+            </div>
+
+            <!-- Siklo 3 -->
+            <div class="module-folder flex flex-col items-center justify-center text-white" onclick="openModule('Siklo 3', 'https://drive.google.com/file/d/1UmJt11z8MO3PZdqLmgpvSQodD2Yczth2/preview')">
+                <i class="fa-solid fa-file-contract text-6xl mb-4 folder-icon transition-transform duration-300 opacity-80"></i>
+                <h3 class="text-3xl font-extrabold tracking-widest uppercase text-white drop-shadow-md">Siklo 3</h3>
+                <div class="w-16 h-1 bg-white opacity-50 my-3"></div>
+                <p class="text-sm font-medium tracking-wide opacity-90">Filipino 5 • Termino 2</p>
+                
+                <span class="absolute bottom-4 right-4 bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full shadow">Buksan <i class="fa-solid fa-arrow-right ml-1"></i></span>
+            </div>
+
+            <!-- Siklo 4 -->
+            <div class="module-folder flex flex-col items-center justify-center text-white" onclick="openModule('Siklo 4', 'https://drive.google.com/file/d/1RAw-sczqNWbKSWWR2hDKUZGt_t_J-QLX/preview')">
+                <i class="fa-solid fa-file-contract text-6xl mb-4 folder-icon transition-transform duration-300 opacity-80"></i>
+                <h3 class="text-3xl font-extrabold tracking-widest uppercase text-white drop-shadow-md">Siklo 4</h3>
+                <div class="w-16 h-1 bg-white opacity-50 my-3"></div>
+                <p class="text-sm font-medium tracking-wide opacity-90">Filipino 5 • Termino 2</p>
+                
+                <span class="absolute bottom-4 right-4 bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full shadow">Buksan <i class="fa-solid fa-arrow-right ml-1"></i></span>
+            </div>
+
+            <!-- Siklo 5 -->
+            <div class="module-folder flex flex-col items-center justify-center text-white" onclick="openModule('Siklo 5', 'https://drive.google.com/file/d/1TgwNbW4GUOHKszJZuhzdnXfs5A3Nfi4Z/preview')">
+                <i class="fa-solid fa-file-contract text-6xl mb-4 folder-icon transition-transform duration-300 opacity-80"></i>
+                <h3 class="text-3xl font-extrabold tracking-widest uppercase text-white drop-shadow-md">Siklo 5</h3>
+                <div class="w-16 h-1 bg-white opacity-50 my-3"></div>
+                <p class="text-sm font-medium tracking-wide opacity-90">Filipino 5 • Termino 2</p>
+                
+                <span class="absolute bottom-4 right-4 bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full shadow">Buksan <i class="fa-solid fa-arrow-right ml-1"></i></span>
+            </div>
+
+            <!-- Siklo 6 -->
+            <div class="module-folder flex flex-col items-center justify-center text-white" onclick="openModule('Siklo 6', 'https://drive.google.com/file/d/1WojXl2BeUojPLdrnqxbOKOTrYVkC2DyZ/preview')">
+                <i class="fa-solid fa-file-contract text-6xl mb-4 folder-icon transition-transform duration-300 opacity-80"></i>
+                <h3 class="text-3xl font-extrabold tracking-widest uppercase text-white drop-shadow-md">Siklo 6</h3>
+                <div class="w-16 h-1 bg-white opacity-50 my-3"></div>
+                <p class="text-sm font-medium tracking-wide opacity-90">Filipino 5 • Termino 2</p>
+                
+                <span class="absolute bottom-4 right-4 bg-white text-dturq text-xs font-bold px-3 py-1 rounded-full shadow">Buksan <i class="fa-solid fa-arrow-right ml-1"></i></span>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- READING MODAL (Full Screen PDF Viewer) -->
+    <div id="module-modal" class="reading-modal fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-80 p-4 sm:p-6 lg:p-10">
+        
+        <div class="reading-content w-full h-full max-w-6xl bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col relative">
+            
+            <!-- Modal Header -->
+            <div class="bg-dturq p-4 sm:p-6 text-white flex justify-between items-center shadow-md z-10">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-book-open-reader text-2xl sm:text-3xl mr-4"></i>
+                    <div>
+                        <h2 id="modal-title" class="text-xl sm:text-2xl font-bold tracking-widest uppercase">Pangalan ng Siklo</h2>
+                        <p class="text-xs sm:text-sm opacity-80">Filipino 5 - Termino 2</p>
+                    </div>
+                </div>
+                <button onclick="closeModule()" class="bg-white text-dturq hover:bg-gray-100 w-10 h-10 rounded-full flex items-center justify-center transition-colors shadow focus:outline-none">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- PDF Iframe Container -->
+            <div class="flex-grow w-full bg-gray-200 relative">
+                <!-- Loader na nakikita habang naglo-load ang iframe -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-dturq z-0">
+                    <i class="fa-solid fa-spinner fa-spin text-5xl mb-4"></i>
+                    <p class="font-semibold animate-pulse">Binubuksan ang Modyul...</p>
+                </div>
+                
+                <iframe id="pdf-viewer" src="" class="w-full h-full relative z-10" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+            
+            <!-- Modal Footer Options -->
+            <div class="bg-gray-50 p-3 border-t border-gray-200 flex justify-end">
+                <a id="download-btn" href="#" target="_blank" class="text-dturq hover:text-dturq-dark font-semibold text-sm flex items-center transition-colors">
+                    <i class="fa-solid fa-up-right-from-square mr-2"></i> Buksan sa hiwalay na tab
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript para sa Interactive Features -->
+    <script>
+        function openModule(title, pdfLink) {
+            // Update modal info
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('pdf-viewer').src = pdfLink;
+            document.getElementById('download-btn').href = pdfLink;
+            
+            // Show modal and prevent body scroll
+            document.getElementById('module-modal').classList.add('active');
+            document.body.classList.add('modal-open');
+        }
+
+        function closeModule() {
+            // Hide modal and restore body scroll
+            document.getElementById('module-modal').classList.remove('active');
+            document.body.classList.remove('modal-open');
+            
+            // Clear iframe src to stop loading/playing in background after a slight delay
+            setTimeout(() => {
+                document.getElementById('pdf-viewer').src = '';
+            }, 400);
+        }
+
+        // Close modal if user clicks outside the white content box
+        document.getElementById('module-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModule();
+            }
+        });
+    </script>
+</body>
+</html>
